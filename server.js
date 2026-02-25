@@ -13,9 +13,17 @@ app.use(express.static(directory)); // define o diretório de arquivos estático
 
 // muito usada para demonstrar que um serviço está up e running
 app.get('/health', (req, res) => {
-    res.send('OKKK!');
+    // Add logic here to check database connectivity, etc.
+    const healthStatus = {
+        status: 'OK',
+        uptime: process.uptime(),
+        timestamp: new Date(),
+        // potentially other checks
+    };
+    res.status(200).send(healthStatus);
 });
 
-app.listen(3000, () => {
-    console.log('Server is running on port 3000');
+const port = process.env.PORT || 8080
+app.listen(port, () => {
+    console.log(`Server is running on http://localhost:${port}/health`);
 }); 
