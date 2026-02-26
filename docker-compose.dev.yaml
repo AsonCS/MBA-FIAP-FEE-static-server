@@ -1,8 +1,13 @@
 services:
     app:
-        build: .
+        build:
+            context: .
+            dockerfile: Dockerfile.dev
         command: ['sh', './.docker/start.sh']
+        container_name: app
+        environment:
+            - PORT=80
         ports:
-            - 3000:3000
+            - 80:80
         volumes:
             - .:/home/node/app

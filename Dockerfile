@@ -1,11 +1,17 @@
-FROM node:24
+FROM node:24-alpine
 
-USER node
+ENV NODE_ENV=production
 
 WORKDIR /home/node/app
 
-COPY . .
+COPY package*.json ./
+RUN if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --omit=dev; fi
 
-EXPOSE 3000
+COPY server.js ./
+COPY public ./public
 
-CMD ["tail", "-f", "/dev/null"]
+USER node
+
+EXPOSE 80
+
+CMD ["node", "server.js"]
